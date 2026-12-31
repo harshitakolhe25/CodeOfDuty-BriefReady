@@ -25,7 +25,7 @@ export class ApiClientError extends Error {
 
 export async function checkBackendHealth() {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 8000);
+  const timeout = setTimeout(() => controller.abort(), 35000);
   try {
     const res = await fetch(buildUrl('/api/health'), {
       method: 'GET',
@@ -51,7 +51,7 @@ export async function checkBackendHealth() {
 
 export async function analyzeClientRequest({ clientRequest, projectHint = '' }) {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 75000);
+  const timeout = setTimeout(() => controller.abort(), 90000);
   try {
     const res = await fetch(buildUrl('/api/analyze'), {
       method: 'POST',

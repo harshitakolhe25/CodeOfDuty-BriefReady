@@ -24,7 +24,8 @@ app.use(
     origin(origin, callback) {
       // Allow non-browser tools like Postman/curl with no Origin header
       if (!origin) return callback(null, true);
-      if (config.corsOrigins.includes('*') || config.corsOrigins.includes(origin)) {
+      const normalized = origin.replace(/\/+$/, '');
+      if (config.corsOrigins.includes('*') || config.corsOrigins.includes(normalized)) {
         return callback(null, true);
       }
       return callback(new Error('CORS_ORIGIN_BLOCKED'));
@@ -55,9 +56,9 @@ app.get('/', (_req, res) => {
 app.use(notFoundHandler);
 app.use(errorHandler);
 
-app.listen(config.port, () => {
+app.listen(config.port, '0.0.0.0', () => {
   console.log(
-    `[BriefReady API] Running on http://localhost:${config.port} (${config.nodeEnv}) | Gemini model: ${config.geminiModel} | API key configured: ${hasGeminiKey()}`
+    `[BriefReady API] Running on port ${config.port} (${config.nodeEnv}) | Gemini model: ${config.geminiModel} | API key configured: ${hasGeminiKey()}`
   );
 });
 
