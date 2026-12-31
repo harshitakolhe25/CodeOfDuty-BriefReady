@@ -1,0 +1,95 @@
+{
+  "info": {
+    "name": "BriefReady API Collection",
+    "description": "Importable Postman collection for testing GET /api/health and POST /api/analyze across multiple requirement scenarios.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Analyze — E-Commerce Sample (Ambiguous + Tight Timeline)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"clientRequest\": \"Build a modern e-commerce website for my clothing business. It should have a simple design and be completed within two weeks.\",\n  \"projectHint\": \"Online clothing retail storefront\"\n}"
+        },
+        "url": "{{baseUrl}}/api/analyze"
+      }
+    },
+    {
+      "name": "Analyze — Healthcare Telehealth Sample (Cross-Domain)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"clientRequest\": \"Create a clinic appointment and patient intake portal where doctors can review symptom forms before video visits, patients get SMS reminders, and records stay private. Need it live before next quarter.\",\n  \"projectHint\": \"Outpatient medical clinic\"\n}"
+        },
+        "url": "{{baseUrl}}/api/analyze"
+      }
+    },
+    {
+      "name": "Analyze — Contradictory Requirements Stress Test",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"clientRequest\": \"We need a lightweight delivery driver app that works completely offline with zero mobile data usage, yet shows dispatchers live GPS locations and instant chat updates every second. Keep infrastructure free and make it enterprise-grade in 10 days.\"\n}"
+        },
+        "url": "{{baseUrl}}/api/analyze"
+      }
+    },
+    {
+      "name": "Validation — Empty Request (Expect 400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"clientRequest\": \"\"\n}"
+        },
+        "url": "{{baseUrl}}/api/analyze"
+      }
+    },
+    {
+      "name": "Validation — Too Short (Expect 400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"clientRequest\": \"Build app\"\n}"
+        },
+        "url": "{{baseUrl}}/api/analyze"
+      }
+    },
+    {
+      "name": "Regenerate Brief Section — Risks",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": \"regenerate_section\",\n  \"section\": \"risks\",\n  \"clientRequest\": \"Build a modern e-commerce website for my clothing business. It should have a simple design and be completed within two weeks.\",\n  \"currentContext\": {\n    \"projectTitle\": \"Clothing E-Commerce Website\",\n    \"domain\": \"E-Commerce\"\n  }\n}"
+        },
+        "url": "{{baseUrl}}/api/analyze"
+      }
+    }
+  ]
+}

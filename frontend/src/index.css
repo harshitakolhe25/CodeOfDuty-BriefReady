@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  body {
+    @apply bg-slate-50 text-navy-900;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:bg-navy-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-brand {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-navy-900 shadow-subtle transition-all duration-150 hover:border-slate-300 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-navy-900 disabled:opacity-50;
+  }
+
+  .surface-card {
+    @apply rounded-xl border border-slate-200/80 bg-white shadow-card;
+  }
+
+  .surface-card-interactive {
+    @apply rounded-xl border border-slate-200/80 bg-white shadow-card transition-all duration-200 hover:border-slate-300 hover:shadow-card-hover;
+  }
+
+  .section-eyebrow {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-brand-200/80 bg-brand-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-700;
+  }
+
+  .evidence-highlight-confirmed {
+    @apply rounded px-1 py-0.5 bg-emerald-100/80 text-emerald-950 border-b-2 border-emerald-500 cursor-pointer transition-all;
+  }
+
+  .evidence-highlight-unclear {
+    @apply rounded px-1 py-0.5 bg-amber-100/80 text-amber-950 border-b-2 border-amber-500 cursor-pointer transition-all;
+  }
+
+  .evidence-highlight-active {
+    @apply ring-2 ring-brand-600 ring-offset-1 font-medium;
+  }
+}
+
+/* Custom refined scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Smooth focus highlight for jumped-to source phrases */
+@keyframes pulseHighlight {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.7); }
+  50% { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.18); }
+}
+.animate-evidence-pulse {
+  animation: pulseHighlight 1.1s ease-in-out 2;
+}
